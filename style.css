@@ -1,0 +1,327 @@
+/* --- 0. RÉINITIALISATION ET BASES GLOBALES --- */
+:root {
+    /* Définition des couleurs clés pour la cohérence */
+    --couleur-fond-sombre: #1a1a1a;
+    --couleur-texte-clair: #ffffff;
+    --couleur-accent: #00ffc2; /* Vert/Cyan vif pour les accents */
+    --couleur-gris-clair: #aaaaaa;
+    --padding-section: 60px 5%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Inclusion du padding et de la bordure dans la largeur/hauteur */
+    font-family: sans-serif; /* Police simple pour commencer */
+}
+
+body {
+    background-color: var(--couleur-fond-sombre);
+    color: var(--couleur-texte-clair);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--couleur-accent);
+    margin-bottom: 20px;
+}
+
+a {
+    color: var(--couleur-texte-clair);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--couleur-accent);
+}
+
+.section {
+    padding: var(--padding-section);
+    min-height: 100vh; /* Chaque section prend au moins toute la hauteur de la fenêtre */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- 1. NAVIGATION (HEADER) --- */
+.header {
+    background-color: var(--couleur-fond-sombre);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--couleur-accent);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Important pour l'alignement vertical des liens */
+    padding: 15px 5%;
+}
+
+.navbar a:first-child {
+    /* Cible le logo "MAHOULIKPONTO FAWAZ" */
+    font-weight: bold;
+    font-size: 1.5em;
+    color: var(--couleur-accent);
+    padding: 0;
+    margin-left: 0;
+    background-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    /* Style pour tous les liens de navigation (Accueil, À propos, etc.) */
+    font-size: 0.9em;
+    padding: 8px 15px;
+    margin-left: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: rgba(0, 255, 194, 0.1);
+    color: var(--couleur-accent);
+}
+
+/* --- 2. SECTION ACCUEIL --- */
+#accueil {
+    text-align: center;
+    padding-top: 100px;
+}
+
+.intro-content {
+    /* Règle simplifiée pour le contenu de l'accueil */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 100px);
+}
+
+.intro-content h1 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    color: var(--couleur-texte-clair);
+}
+
+.intro-content h1 span {
+    color: var(--couleur-accent); 
+}
+
+.intro-content p {
+    font-size: 1.2em;
+    color: var(--couleur-gris-clair);
+    margin-bottom: 40px;
+}
+
+.btn-principal, .btn-secondaire {
+    padding: 12px 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 10px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-principal {
+    background-color: var(--couleur-accent);
+    color: var(--couleur-fond-sombre);
+    border-radius: 5px;
+}
+
+.btn-secondaire {
+    background-color: transparent;
+    color: var(--couleur-accent);
+    border: 2px solid var(--couleur-accent);
+    border-radius: 5px;
+}
+
+.btn-principal:hover, .btn-secondaire:hover {
+    transform: translateY(-2px);
+}
+
+/* --- 2.5. Règles pour la section À PROPOS (Disposition latérale et Photo) --- */
+#a-propos 
+{
+    background: url('background-dev.jpg.png') no-repeat center center/cover;
+    color: var(--couleur-texte-clair); 
+    position: relative; 
+}
+.a-propos-container {
+    display: flex;
+    gap: 50px; /* Espace entre la photo et le texte */
+    align-items: center; /* Centrage vertical de la photo et du texte */
+    max-width: 1000px;
+    margin: 0 auto;
+    margin-top: 40px; /* Espace sous le titre "À propos" */
+}
+
+.profil-image {
+    width: 200px;
+    height: 200px;
+    min-width: 200px; /* Empêche la photo de rétrécir */
+    border-radius: 50%; /* Rend l'image circulaire */
+    object-fit: cover;
+    border: 5px solid var(--couleur-accent);
+    box-shadow: 0 0 20px rgba(0, 255, 194, 0.4); 
+}
+
+.a-propos-text {
+    flex: 1; /* Permet au texte de prendre l'espace restant */
+}
+
+.a-propos-text p {
+    margin-bottom: 15px;
+    color: var(--couleur-blanc);
+}
+
+
+/* --- 3. SECTION COMPÉTENCES --- */
+#competences {
+    background-color: #262626; /* Légèrement plus clair que le fond pour la séparation */
+}
+
+.competences-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hard-skills, .soft-skills {
+    flex: 1;
+    border: 1px solid var(--couleur-gris-clair);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.competences-container h3 {
+    border-bottom: 2px solid var(--couleur-accent);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.competences-container ul {
+    list-style: none;
+}
+
+.competences-container li {
+    padding: 8px 0;
+    color: var(--couleur-gris-clair);
+}
+
+
+/* --- 4. SECTION PROJETS --- */
+.projets-gallery {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.projet-card {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #444;
+    transition: border-color 0.3s;
+}
+
+.projet-card:hover {
+    border-color: var(--couleur-accent);
+}
+
+.tags {
+    color: var(--couleur-accent);
+    font-size: 0.8em;
+    margin-top: 10px;
+}
+
+.btn-voir {
+    align-self: flex-end;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-fond-sombre);
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* --- 5. SECTION CONTACT --- */
+#contact {
+    text-align: center;
+    background-color: var(--couleur-fond-sombre);
+}
+
+#contact h2 {
+    margin-bottom: 40px;
+}
+
+#contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#contact-form input, 
+#contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #333;
+    border: 1px solid #444;
+    color: var(--couleur-texte-clair);
+    border-radius: 5px;
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+    color: var(--couleur-gris-clair);
+}
+
+.btn-envoyer {
+    width: 100%;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-fond-sombre);
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn-envoyer:hover {
+    background-color: #00e6b8; 
+}
+
+/* --- 6. FOOTER --- */
+.footer {
+    padding: 20px 5%;
+    text-align: center;
+    border-top: 1px solid #333;
+    font-size: 0.8em;
+    color: var(--couleur-gris-clair);
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio Numérique - Développeur Fawaz</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    
+    <header class="header" role="banner">
+        <nav class="navbar" aria-label="Menu principal du portfolio">
+            <a href="#accueil" class="brand-logo">MAHOULIKPONTO FAWAZ</a>
+            <div class="nav-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#a-propos">À propos</a>
+                <a href="#projets">Projets</a>
+                <a href="#competences">Compétences</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="section accueil">
+            <div class="intro-content">
+                <h1>
+                    Je suis <span id="user-prenom">Fawaz</span>, Assistant Virtuel et Développeur en devenir, passionné par le web et le design!
+                </h1>
+                <p>Découvrez mes travaux et mon parcours. Explorez mes projets concrets.</p>
+                
+                <button class="btn-principal" onclick="window.location.href='#projets'">Voir mes projets</button>
+                <a href="cv-mahoulikponto-fawaz.pdf.zip" download class="btn-secondaire" aria-label="Télécharger le Curriculum Vitae">Télécharger mon CV</a>
+            </div>
+        </section>
+
+        <section id="a-propos" class="section a-propos">
+            <h2>À propos</h2>
+            <div class="a-propos-container"> 
+                
+                <img src="profil.jpg.png" alt="Photo de profil de Fawaz" class="profil-image">
+                
+                <div class="a-propos-text">
+                    <p>Je m'appelle Fawaz MAHOULIKPONTO, je suis vraiment passionné par la création de sites web modernes et interactifs.</p>
+                    <p>Actuellement en formation en développement web, j'ai pour objectif principal d'affûter mes compétences en JavaScript, HTML et CSS.</p>
+                    <p>Ce qui m'anime, c'est de transformer mes idées en projets concrets et de toujours explorer les nouvelles technologies disponibles.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="competences" class="section competences">
+            <h2>Mes Compétences</h2>
+            <div class="competences-container">
+                <div class="hard-skills">
+                    <h3>Hard Skills (Technique)</h3>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3 / Flexbox</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>VS Code & Git (Outils)</li>
+                    </ul>
+                </div>
+                <div class="soft-skills">
+                    <h3>Soft Skills (Humain)</h3>
+                    <ul>
+                        <li>Gestion de projet (Organisation)</li>
+                        <li>Résolution de problème (Analyse critique)</li>
+                        <li>Adaptabilité (Apprentissage rapide)</li>
+                        <li>Fiabilité</li>
+                        <li>Réactivité et Souci du détail</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projets" class="section projets">
+            <h2>Mes Projets</h2>
+            <div class="projets-gallery">
+                <div class="projet-card" id="projet-jeu-dom">
+                    <p>Un mini-jeu interactif en JavaScript qui utilise les événements du DOM.</p>
+                    <div class="tags">#html, #css, #js</div>
+                    <button class="btn-voir" data-project="jeu-dom">Voir</button>
+                </div>
+                <div class="projet-card" id="projet-calculatrice">
+                    <p>Une application de calculatrice scientifique complète, développée en utilisant la logique JavaScript pure.</p>
+                    <div class="tags">#js, #logique, #calcul</div>
+                    <button class="btn-voir" data-project="calculatrice">Voir</button>
+                </div>
+                <div class="projet-card" id="projet-vitrine">
+                    <p>Un site web vitrine responsive pour une petite entreprise, mettant l'accent sur le CSS et Flexbox/Grid.</p>
+                    <div class="tags">#html, #css, #responsive</div>
+                    <button class="btn-voir" data-project="vitrine">Voir</button>
+                </div>
+             </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <h2>N'hésitez pas à me contacter pour tout projet que vous souhaitez voir naître !</h2>
+            <form id="contact-form" novalidate> 
+                <div class="form-group">
+                    <input type="text" id="prenom-input" name="prenom" placeholder="Votre prénom" required aria-required="true">
+                    <input type="text" id="nom-input" name="nom" placeholder="Votre nom" required aria-required="true">
+                </div>
+                <input type="text" id="sujet-input" name="sujet" placeholder="Votre sujet" required aria-required="true">
+                <textarea id="message-input" name="message" rows="8" placeholder="Votre message..." required aria-required="true"></textarea>
+                <button type="submit" class="btn-envoyer">Envoyer</button>
+                <p id="validation-message" role="alert" style="margin-top: 15px; color: var(--couleur-accent);"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Conçu par Fawaz avec les technologies de base : HTML, CSS et JavaScript.</p>
+        <p>Tous droits réservés © 2025.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
